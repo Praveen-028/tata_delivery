@@ -1,0 +1,99 @@
+<div class="booking-management-container">
+  <div class="page-header">
+    <h2 class="page-title">Booking Management</h2>
+    <p class="page-subtitle">Manage all parcel bookings and delivery status</p>
+  </div>
+
+  <div class="content-card glass-card">
+    <div class="card-header">
+      <h3>All Bookings</h3>
+      <button mat-raised-button class="btn-primary" (click)="loadBookings()">
+        <mat-icon>refresh</mat-icon>
+        Refresh
+      </button>
+    </div>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" class="booking-table">
+        <!-- Booking ID Column -->
+        <ng-container matColumnDef="bookingId">
+          <th mat-header-cell *matHeaderCellDef>Booking ID</th>
+          <td mat-cell *matCellDef="let booking">{{ booking.bookingId }}</td>
+        </ng-container>
+
+        <!-- Customer ID Column -->
+        <ng-container matColumnDef="customerId">
+          <th mat-header-cell *matHeaderCellDef>Customer ID</th>
+          <td mat-cell *matCellDef="let booking">{{ booking.customerId }}</td>
+        </ng-container>
+
+        <!-- Tracking ID Column -->
+        <ng-container matColumnDef="trackingId">
+          <th mat-header-cell *matHeaderCellDef>Tracking ID</th>
+          <td mat-cell *matCellDef="let booking">{{ booking.trackingId }}</td>
+        </ng-container>
+
+        <!-- Pickup Address Column -->
+        <ng-container matColumnDef="pickupAddress">
+          <th mat-header-cell *matHeaderCellDef>Pickup Address</th>
+          <td mat-cell *matCellDef="let booking">{{ booking.pickupAddress }}</td>
+        </ng-container>
+
+        <!-- Delivery Address Column -->
+        <ng-container matColumnDef="deliveryAddress">
+          <th mat-header-cell *matHeaderCellDef>Delivery Address</th>
+          <td mat-cell *matCellDef="let booking">{{ booking.deliveryAddress }}</td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let booking">
+            <span class="status-badge" [ngClass]="'status-' + booking.status.toLowerCase().replace('_', '-')">
+              {{ booking.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let booking">
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="updateBookingStatus(booking.bookingId, 'BOOKED')">
+                <mat-icon>inventory</mat-icon>
+                Mark as Booked
+              </button>
+              <button mat-menu-item (click)="updateBookingStatus(booking.bookingId, 'PICKED')">
+                <mat-icon>local_shipping</mat-icon>
+                Mark as Picked
+              </button>
+              <button mat-menu-item (click)="updateBookingStatus(booking.bookingId, 'IN_TRANSIT')">
+                <mat-icon>directions_car</mat-icon>
+                Mark as In Transit
+              </button>
+              <button mat-menu-item (click)="updateBookingStatus(booking.bookingId, 'OUT_FOR_DELIVERY')">
+                <mat-icon>delivery_dining</mat-icon>
+                Mark as Out for Delivery
+              </button>
+              <button mat-menu-item (click)="updateBookingStatus(booking.bookingId, 'DELIVERED')">
+                <mat-icon>check_circle</mat-icon>
+                Mark as Delivered
+              </button>
+              <button mat-menu-item (click)="updateBookingStatus(booking.bookingId, 'CANCELLED')">
+                <mat-icon>cancel</mat-icon>
+                Cancel Booking
+              </button>
+            </mat-menu>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </div>
+</div>

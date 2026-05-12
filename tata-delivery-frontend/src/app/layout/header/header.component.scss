@@ -1,0 +1,214 @@
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: #000000;
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid #FFC107;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .sidebar-toggle {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 0.5rem;
+      cursor: pointer;
+      color: #333;
+      transition: all 0.3s ease;
+      display: none;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+      }
+
+      mat-icon {
+        font-size: 1.5rem;
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      .logo-image {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .app-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #FFC107;
+        margin: 0;
+        text-shadow: 2px 2px 4px rgba(255, 193, 7, 0.3);
+      }
+    }
+  }
+
+  .header-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+
+      .nav-link {
+        color: #FFC107;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+
+        &:hover {
+          background: linear-gradient(135deg, #FFC107, #FFD54F);
+          color: #000000;
+          transform: translateY(-2px);
+          box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+
+        &.active {
+          background: linear-gradient(135deg, #FFC107, #FFD54F);
+          color: #000000;
+        }
+      }
+    }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .auth-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      border: 2px solid #FFC107;
+      background: transparent;
+      color: #FFC107;
+
+      &:hover {
+        background: linear-gradient(135deg, #FFC107, #FFD54F);
+        color: #000000;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+      }
+
+      &.sign-up-btn {
+        background: linear-gradient(135deg, #FFC107, #FFD54F);
+        color: #000000;
+
+        &:hover {
+          background: linear-gradient(135deg, #FFD54F, #FFC107);
+          box-shadow: 0 5px 15px rgba(255, 193, 7, 0.5);
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .app-header {
+    padding: 0 1rem;
+
+    .header-left {
+      .sidebar-toggle {
+        display: flex;
+      }
+
+      .app-logo {
+        .app-title {
+          font-size: 1.4rem;
+        }
+      }
+    }
+
+    .header-right {
+      gap: 1rem;
+
+      .user-welcome {
+        .welcome-text {
+          font-size: 0.8rem;
+        }
+      }
+
+      .logout-btn {
+        padding: 0.4rem 0.8rem;
+
+        span {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .app-header {
+    height: 60px;
+    padding: 0 0.5rem;
+
+    .header-left {
+      .app-logo {
+        .app-title {
+          font-size: 1.2rem;
+        }
+      }
+    }
+
+    .header-right {
+      .user-welcome {
+        padding: 0.4rem 0.8rem;
+
+        .profile-icon {
+          font-size: 1.2rem;
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+
+        .welcome-text {
+          font-size: 0.7rem;
+        }
+      }
+
+      .logout-btn {
+        span {
+          display: none;
+        }
+      }
+    }
+  }
+}

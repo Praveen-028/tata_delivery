@@ -1,0 +1,167 @@
+<div class="admin-dashboard-container">
+  <div class="admin-dashboard-background">
+    <div class="background-overlay"></div>
+  </div>
+  
+  <div class="admin-dashboard-content">
+    <div class="welcome-section">
+      <h1 class="welcome-title">Admin Dashboard</h1>
+      <p class="welcome-subtitle">Welcome back, {{ currentUser?.name }}! Manage your delivery system efficiently.</p>
+    </div>
+    
+    <div class="stats-grid" *ngIf="!isLoading">
+      <mat-card class="stat-card glass-card">
+        <div class="stat-icon">
+          <mat-icon>people</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-number">{{ dashboardStats.totalUsers || 0 }}</h3>
+          <p class="stat-label">Total Users</p>
+        </div>
+      </mat-card>
+      
+      <mat-card class="stat-card glass-card">
+        <div class="stat-icon">
+          <mat-icon>local_shipping</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-number">{{ dashboardStats.totalBookings || 0 }}</h3>
+          <p class="stat-label">Total Bookings</p>
+        </div>
+      </mat-card>
+      
+      <mat-card class="stat-card glass-card">
+        <div class="stat-icon">
+          <mat-icon>support_agent</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-number">{{ dashboardStats.activeTickets || 0 }}</h3>
+          <p class="stat-label">Active Tickets</p>
+        </div>
+      </mat-card>
+      
+      <mat-card class="stat-card glass-card">
+        <div class="stat-icon">
+          <mat-icon>payments</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-number">₹{{ dashboardStats.totalRevenue || 0 }}</h3>
+          <p class="stat-label">Total Revenue</p>
+        </div>
+      </mat-card>
+    </div>
+    
+    <div class="modules-grid">
+      <mat-card class="module-card glass-card" (click)="navigateToUserManagement()">
+        <div class="module-icon">
+          <mat-icon>manage_accounts</mat-icon>
+        </div>
+        <h3 class="module-title">User Management</h3>
+        <p class="module-description">Manage users, activate/deactivate accounts, view user details</p>
+        <div class="module-action">
+          <button mat-raised-button color="primary" class="module-btn">
+            Manage Users
+          </button>
+        </div>
+      </mat-card>
+      
+      <mat-card class="module-card glass-card" (click)="navigateToBookingManagement()">
+        <div class="module-icon">
+          <mat-icon>inventory</mat-icon>
+        </div>
+        <h3 class="module-title">Booking Management</h3>
+        <p class="module-description">View, update booking status, manage parcel deliveries</p>
+        <div class="module-action">
+          <button mat-raised-button color="primary" class="module-btn">
+            Manage Bookings
+          </button>
+        </div>
+      </mat-card>
+      
+      <mat-card class="module-card glass-card" (click)="navigateToSupportTickets()">
+        <div class="module-icon">
+          <mat-icon>support</mat-icon>
+        </div>
+        <h3 class="module-title">Support Tickets</h3>
+        <p class="module-description">Handle customer support tickets, respond to queries</p>
+        <div class="module-action">
+          <button mat-raised-button color="primary" class="module-btn">
+            Handle Tickets
+          </button>
+        </div>
+      </mat-card>
+      
+      <mat-card class="module-card glass-card" (click)="navigateToAnalytics()">
+        <div class="module-icon">
+          <mat-icon>analytics</mat-icon>
+        </div>
+        <h3 class="module-title">Analytics</h3>
+        <p class="module-description">View system analytics, performance metrics, reports</p>
+        <div class="module-action">
+          <button mat-raised-button color="primary" class="module-btn">
+            View Analytics
+          </button>
+        </div>
+      </mat-card>
+    </div>
+    
+    <div class="recent-activities" *ngIf="dashboardStats.recentBookings || dashboardStats.recentTickets">
+      <div class="activities-grid">
+        <mat-card class="activity-card glass-card" *ngIf="dashboardStats.recentBookings?.length">
+          <h3 class="activity-title">Recent Bookings</h3>
+          <div class="activity-list">
+            <div class="activity-item" *ngFor="let booking of dashboardStats.recentBookings.slice(0, 5)">
+              <div class="activity-info">
+                <p class="activity-text">{{ booking.bookingId }} - {{ booking.receiverName }}</p>
+                <p class="activity-time">{{ booking.bookingDate | date:'short' }}</p>
+              </div>
+              <span class="activity-status" [ngClass]="getStatusClass(booking.deliveryStatus)">
+                {{ booking.deliveryStatus }}
+              </span>
+            </div>
+          </div>
+        </mat-card>
+        
+        <mat-card class="activity-card glass-card" *ngIf="dashboardStats.recentTickets?.length">
+          <h3 class="activity-title">Recent Support Tickets</h3>
+          <div class="activity-list">
+            <div class="activity-item" *ngFor="let ticket of dashboardStats.recentTickets.slice(0, 5)">
+              <div class="activity-info">
+                <p class="activity-text">{{ ticket.ticketId }} - {{ ticket.subject }}</p>
+                <p class="activity-time">{{ ticket.createdDate | date:'short' }}</p>
+              </div>
+              <span class="activity-status" [ngClass]="getTicketStatusClass(ticket.status)">
+                {{ ticket.status }}
+              </span>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+    </div>
+    
+    <div class="quick-actions">
+      <h2 class="quick-actions-title">Quick Actions</h2>
+      <div class="quick-actions-grid">
+        <button mat-raised-button color="primary" class="quick-action-btn" (click)="navigateToUserManagement()">
+          <mat-icon>person_add</mat-icon>
+          Add User
+        </button>
+        
+        <button mat-raised-button color="primary" class="quick-action-btn" (click)="navigateToBookingManagement()">
+          <mat-icon>add_task</mat-icon>
+          New Booking
+        </button>
+        
+        <button mat-raised-button color="primary" class="quick-action-btn" (click)="navigateToSupportTickets()">
+          <mat-icon>assignment</mat-icon>
+          View Tickets
+        </button>
+        
+        <button mat-raised-button color="warn" class="quick-action-btn" (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

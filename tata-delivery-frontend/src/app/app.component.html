@@ -1,0 +1,110 @@
+<mat-toolbar color="primary" class="main-header">
+  <mat-toolbar-row>
+    <button mat-icon-button (click)="sidenav.toggle()" *ngIf="isLoggedIn">
+      <mat-icon>menu</mat-icon>
+    </button>
+    
+    <span class="spacer"></span>
+    
+    <a class="logo" routerLink="/landing">
+      <img src="assets/logo.png" alt="TATA Delivery" class="logo-img">
+      <span class="logo-text">TATA Delivery</span>
+    </a>
+    
+    <span class="spacer"></span>
+    
+    <div class="nav-buttons" *ngIf="!isLoggedIn">
+      <button mat-button routerLink="/landing">Home</button>
+      <button mat-button routerLink="/auth/login">Login</button>
+      <button mat-raised-button color="accent" routerLink="/auth/register">Register</button>
+    </div>
+    
+    <div class="user-menu" *ngIf="isLoggedIn">
+      <button mat-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+        {{ currentUser?.name }}
+      </button>
+      
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item *ngIf="isCustomer()" routerLink="/customer/dashboard">
+          <mat-icon>dashboard</mat-icon>
+          <span>Dashboard</span>
+        </button>
+        <button mat-menu-item *ngIf="isAdmin()" routerLink="/admin/dashboard">
+          <mat-icon>admin_panel_settings</mat-icon>
+          <span>Admin Dashboard</span>
+        </button>
+        <button mat-menu-item routerLink="/customer/profile">
+          <mat-icon>person</mat-icon>
+          <span>Profile</span>
+        </button>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-sidenav-container class="main-container">
+  <mat-sidenav #sidenav mode="side" opened="false" *ngIf="isLoggedIn">
+    <mat-nav-list>
+      <ng-container *ngIf="isCustomer()">
+        <mat-list-item routerLink="/customer/dashboard" routerLinkActive="active">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matLine>Dashboard</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/customer/book-parcel" routerLinkActive="active">
+          <mat-icon matListItemIcon>local_shipping</mat-icon>
+          <span matLine>Book Parcel</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/customer/track-parcel" routerLinkActive="active">
+          <mat-icon matListItemIcon>location_on</mat-icon>
+          <span matLine>Track Parcel</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/customer/booking-history" routerLinkActive="active">
+          <mat-icon matListItemIcon>history</mat-icon>
+          <span matLine>Booking History</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/customer/pickup-schedule" routerLinkActive="active">
+          <mat-icon matListItemIcon>schedule</mat-icon>
+          <span matLine>Pickup Schedule</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/customer/support" routerLinkActive="active">
+          <mat-icon matListItemIcon>support_agent</mat-icon>
+          <span matLine>Support</span>
+        </mat-list-item>
+      </ng-container>
+      
+      <ng-container *ngIf="isAdmin()">
+        <mat-list-item routerLink="/admin/dashboard" routerLinkActive="active">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matLine>Dashboard</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/admin/users" routerLinkActive="active">
+          <mat-icon matListItemIcon>people</mat-icon>
+          <span matLine>User Management</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/admin/bookings" routerLinkActive="active">
+          <mat-icon matListItemIcon>local_shipping</mat-icon>
+          <span matLine>Booking Management</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/admin/tickets" routerLinkActive="active">
+          <mat-icon matListItemIcon>support_agent</mat-icon>
+          <span matLine>Support Tickets</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/admin/analytics" routerLinkActive="active">
+          <mat-icon matListItemIcon>analytics</mat-icon>
+          <span matLine>Analytics</span>
+        </mat-list-item>
+      </ng-container>
+    </mat-nav-list>
+  </mat-sidenav>
+  
+  <mat-sidenav-content>
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

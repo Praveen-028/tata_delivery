@@ -1,0 +1,29 @@
+<header class="app-header">
+  <div class="header-left">
+    <button class="sidebar-toggle" (click)="toggleSidebar()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <div class="app-logo">
+      <img src="assets/logo.png" alt="TATA Delivery" class="logo-image" />
+      <h1 class="app-title">TATA Delivery</h1>
+    </div>
+  </div>
+  
+  <div class="header-center">
+    <nav class="nav-menu">
+      <a routerLink="/landing" class="nav-link">Home</a>
+      <a routerLink="/landing/features" class="nav-link">Features</a>
+      <a routerLink="/landing/about" class="nav-link">About</a>
+      <a routerLink="/landing/contact" class="nav-link">Contact Us</a>
+    </nav>
+  </div>
+  
+  <div class="header-right">
+    <button class="auth-btn sign-in-btn" (click)="goToLogin()">
+      <span>Sign In</span>
+    </button>
+    <button class="auth-btn sign-up-btn" (click)="goToRegister()">
+      <span>Sign Up</span>
+    </button>
+  </div>
+</header>

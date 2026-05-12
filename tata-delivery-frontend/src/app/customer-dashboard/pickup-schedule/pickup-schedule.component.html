@@ -1,0 +1,147 @@
+<div class="pickup-schedule-container">
+  <div class="page-header">
+    <h2 class="page-title">Pickup Scheduling</h2>
+    <p class="page-subtitle">Schedule parcel pickups at your convenience</p>
+  </div>
+
+  <div class="content-card glass-card">
+    <form [formGroup]="pickupForm" (ngSubmit)="schedulePickup()">
+      <div class="form-section">
+        <h3>Schedule New Pickup</h3>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Booking ID</mat-label>
+            <input matInput formControlName="bookingId" placeholder="Enter booking ID">
+            <mat-error *ngIf="pickupForm.get('bookingId')?.hasError('required')">
+              Booking ID is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Pickup Date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="pickupDate">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="pickupForm.get('pickupDate')?.hasError('required')">
+              Pickup date is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Pickup Time</mat-label>
+            <mat-select formControlName="pickupTime">
+              <mat-option value="09:00">09:00 AM</mat-option>
+              <mat-option value="10:00">10:00 AM</mat-option>
+              <mat-option value="11:00">11:00 AM</mat-option>
+              <mat-option value="12:00">12:00 PM</mat-option>
+              <mat-option value="13:00">01:00 PM</mat-option>
+              <mat-option value="14:00">02:00 PM</mat-option>
+              <mat-option value="15:00">03:00 PM</mat-option>
+              <mat-option value="16:00">04:00 PM</mat-option>
+              <mat-option value="17:00">05:00 PM</mat-option>
+            </mat-select>
+            <mat-error *ngIf="pickupForm.get('pickupTime')?.hasError('required')">
+              Pickup time is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Pickup Address</mat-label>
+            <input matInput formControlName="pickupAddress" placeholder="Enter pickup address">
+            <mat-error *ngIf="pickupForm.get('pickupAddress')?.hasError('required')">
+              Pickup address is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Contact Phone</mat-label>
+            <input matInput formControlName="contactPhone" placeholder="Enter contact number">
+            <mat-error *ngIf="pickupForm.get('contactPhone')?.hasError('required')">
+              Contact phone is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Special Instructions</mat-label>
+            <textarea matInput formControlName="specialInstructions" placeholder="Any special instructions for pickup" rows="3"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="resetForm()">Reset</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="!pickupForm.valid || isLoading">
+          <mat-icon>schedule</mat-icon>
+          Schedule Pickup
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="content-card glass-card">
+    <div class="card-header">
+      <h3>Scheduled Pickups</h3>
+      <button mat-raised-button class="btn-primary" (click)="loadScheduledPickups()">
+        <mat-icon>refresh</mat-icon>
+        Refresh
+      </button>
+    </div>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" class="pickup-table">
+        <!-- Pickup ID Column -->
+        <ng-container matColumnDef="pickupId">
+          <th mat-header-cell *matHeaderCellDef>Pickup ID</th>
+          <td mat-cell *matCellDef="let pickup">{{ pickup.pickupId }}</td>
+        </ng-container>
+
+        <!-- Booking ID Column -->
+        <ng-container matColumnDef="bookingId">
+          <th mat-header-cell *matHeaderCellDef>Booking ID</th>
+          <td mat-cell *matCellDef="let pickup">{{ pickup.bookingId }}</td>
+        </ng-container>
+
+        <!-- Pickup Date Column -->
+        <ng-container matColumnDef="pickupDate">
+          <th mat-header-cell *matHeaderCellDef>Pickup Date</th>
+          <td mat-cell *matCellDef="let pickup">{{ pickup.pickupDate | date:'medium' }}</td>
+        </ng-container>
+
+        <!-- Pickup Time Column -->
+        <ng-container matColumnDef="pickupTime">
+          <th mat-header-cell *matHeaderCellDef>Pickup Time</th>
+          <td mat-cell *matCellDef="let pickup">{{ pickup.pickupTime }}</td>
+        </ng-container>
+
+        <!-- Pickup Address Column -->
+        <ng-container matColumnDef="pickupAddress">
+          <th mat-header-cell *matHeaderCellDef>Pickup Address</th>
+          <td mat-cell *matCellDef="let pickup">{{ pickup.pickupAddress }}</td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let pickup">
+            <span class="status-badge" [ngClass]="'status-' + pickup.status.toLowerCase().replace('_', '-')">
+              {{ pickup.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let pickup">
+            <button mat-icon-button (click)="cancelPickup(pickup.pickupId)" matTooltip="Cancel Pickup" [disabled]="pickup.status === 'COMPLETED'">
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,204 @@
+.book-parcel-container {
+  padding: 2rem;
+
+  .page-header {
+    margin-bottom: 2rem;
+
+    .page-title {
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+    }
+  }
+
+  .content-card {
+    padding: 2rem;
+
+    .form-section {
+      margin-bottom: 2rem;
+
+      h3 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #FFC107;
+        padding-bottom: 0.5rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+
+        .full-width {
+          grid-column: 1 / -1;
+        }
+
+        .mat-mdc-form-field {
+          .mat-mdc-form-field-flex {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+          }
+
+          .mat-mdc-text-field-wrapper {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+          }
+
+          .mat-mdc-form-field-outline {
+            color: rgba(255, 255, 255, 0.6);
+          }
+
+          .mat-mdc-form-field-label {
+            color: rgba(255, 255, 255, 0.8);
+          }
+
+          .mat-mdc-input-element {
+            color: white;
+          }
+
+          .mat-mdc-form-field-focus .mat-mdc-form-field-outline {
+            color: #FFC107;
+          }
+
+          .mat-mdc-form-field-error {
+            color: #ff6b6b;
+          }
+
+          .mat-mdc-select-arrow {
+            color: rgba(255, 255, 255, 0.8);
+          }
+
+          .mat-mdc-icon-button {
+            color: rgba(255, 255, 255, 0.8);
+
+            &:hover {
+              color: #FFC107;
+            }
+          }
+        }
+      }
+    }
+
+    .cost-section {
+      margin-bottom: 2rem;
+
+      .cost-display {
+        background: linear-gradient(45deg, #4CAF50, #66BB6A);
+        padding: 2rem;
+        text-align: center;
+        border-radius: 15px;
+
+        h3 {
+          color: white;
+          font-size: 1.5rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+        }
+
+        .cost-amount {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+
+          .currency {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 2rem;
+            font-weight: 600;
+          }
+
+          .amount {
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+          }
+        }
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+
+      button {
+        border-radius: 25px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &.btn-primary {
+          background: linear-gradient(45deg, #FFC107, #FFD54F);
+          color: #333;
+          border: none;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+          }
+
+          &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+          }
+        }
+
+        &.btn-secondary {
+          background: transparent;
+          color: white;
+          border: 2px solid rgba(255, 255, 255, 0.3);
+
+          &:hover {
+            border-color: #FFC107;
+            color: #FFC107;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .book-parcel-container {
+    padding: 1rem;
+
+    .page-header {
+      .page-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .content-card {
+      padding: 1rem;
+
+      .form-section {
+        h3 {
+          font-size: 1.25rem;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+      }
+
+      .form-actions {
+        flex-direction: column;
+
+        button {
+          width: 100%;
+        }
+      }
+    }
+  }
+}

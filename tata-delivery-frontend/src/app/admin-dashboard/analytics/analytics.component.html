@@ -1,0 +1,82 @@
+<div class="analytics-container">
+  <div class="page-header">
+    <h2 class="page-title">Analytics Dashboard</h2>
+    <p class="page-subtitle">System performance and business analytics</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card glass-card">
+      <div class="stat-icon">
+        <mat-icon>people</mat-icon>
+      </div>
+      <div class="stat-content">
+        <h3>{{ analyticsData.totalUsers || 0 }}</h3>
+        <p>Total Users</p>
+      </div>
+    </div>
+
+    <div class="stat-card glass-card">
+      <div class="stat-icon">
+        <mat-icon>inventory</mat-icon>
+      </div>
+      <div class="stat-content">
+        <h3>{{ analyticsData.totalBookings || 0 }}</h3>
+        <p>Total Bookings</p>
+      </div>
+    </div>
+
+    <div class="stat-card glass-card">
+      <div class="stat-icon">
+        <mat-icon>payments</mat-icon>
+      </div>
+      <div class="stat-content">
+        <h3>₹{{ analyticsData.totalRevenue || 0 }}</h3>
+        <p>Total Revenue</p>
+      </div>
+    </div>
+
+    <div class="stat-card glass-card">
+      <div class="stat-icon">
+        <mat-icon>support_agent</mat-icon>
+      </div>
+      <div class="stat-content">
+        <h3>{{ analyticsData.totalTickets || 0 }}</h3>
+        <p>Support Tickets</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card glass-card">
+      <h3>Monthly Revenue</h3>
+      <div class="chart-placeholder">
+        <mat-icon>bar_chart</mat-icon>
+        <p>Revenue chart will be displayed here</p>
+      </div>
+    </div>
+
+    <div class="chart-card glass-card">
+      <h3>Booking Status Distribution</h3>
+      <div class="chart-placeholder">
+        <mat-icon>pie_chart</mat-icon>
+        <p>Status distribution chart will be displayed here</p>
+      </div>
+    </div>
+
+    <div class="chart-card glass-card">
+      <h3>User Growth</h3>
+      <div class="chart-placeholder">
+        <mat-icon>trending_up</mat-icon>
+        <p>User growth chart will be displayed here</p>
+      </div>
+    </div>
+
+    <div class="chart-card glass-card">
+      <h3>Delivery Performance</h3>
+      <div class="chart-placeholder">
+        <mat-icon>speed</mat-icon>
+        <p>Delivery performance metrics will be displayed here</p>
+      </div>
+    </div>
+  </div>
+</div>

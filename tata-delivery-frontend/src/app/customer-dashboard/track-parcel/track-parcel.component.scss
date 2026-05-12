@@ -1,0 +1,289 @@
+.track-parcel-container {
+  padding: 2rem;
+
+  .page-header {
+    margin-bottom: 2rem;
+
+    .page-title {
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+    }
+  }
+
+  .content-card {
+    padding: 2rem;
+
+    .track-form {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-end;
+      margin-bottom: 2rem;
+
+      .track-input {
+        flex: 1;
+        min-width: 300px;
+
+        .mat-mdc-form-field {
+          .mat-mdc-form-field-flex {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+          }
+
+          .mat-mdc-text-field-wrapper {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+          }
+
+          .mat-mdc-form-field-outline {
+            color: rgba(255, 255, 255, 0.6);
+          }
+
+          .mat-mdc-form-field-label {
+            color: rgba(255, 255, 255, 0.8);
+          }
+
+          .mat-mdc-input-element {
+            color: white;
+          }
+
+          .mat-mdc-form-field-focus .mat-mdc-form-field-outline {
+            color: #FFC107;
+          }
+
+          .mat-mdc-form-field-error {
+            color: #ff6b6b;
+          }
+        }
+      }
+
+      button {
+        border-radius: 25px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &.btn-primary {
+          background: linear-gradient(45deg, #FFC107, #FFD54F);
+          color: #333;
+          border: none;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+          }
+
+          &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+
+    .tracking-result {
+      .tracking-header {
+        margin-bottom: 2rem;
+
+        h3 {
+          color: white;
+          font-size: 1.5rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+        }
+
+        .tracking-id {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+
+          .label {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+          }
+
+          .value {
+            color: #FFC107;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            background: rgba(255, 193, 7, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+          }
+        }
+      }
+
+      .tracking-timeline {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 2rem;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 2px;
+          background: rgba(255, 255, 255, 0.2);
+        }
+
+        .timeline-item {
+          position: relative;
+          margin-bottom: 2rem;
+          opacity: 0.5;
+
+          &.completed {
+            opacity: 1;
+          }
+
+          &.active {
+            opacity: 1;
+
+            .timeline-marker {
+              background: #FFC107;
+              color: #333;
+            }
+          }
+
+          .timeline-marker {
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+
+            mat-icon {
+              font-size: 1.5rem;
+            }
+          }
+
+          .timeline-content {
+            h4 {
+              color: white;
+              font-size: 1.25rem;
+              font-weight: 600;
+              margin-bottom: 0.5rem;
+            }
+
+            p {
+              color: rgba(255, 255, 255, 0.8);
+              margin-bottom: 0.5rem;
+            }
+
+            .timestamp {
+              color: rgba(255, 255, 255, 0.6);
+              font-size: 0.875rem;
+            }
+          }
+        }
+      }
+
+      .tracking-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+
+        .info-card {
+          background: rgba(255, 255, 255, 0.1);
+          padding: 1.5rem;
+          border-radius: 15px;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+
+          h4 {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+          }
+
+          p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+          }
+
+          .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.875rem;
+            font-weight: 500;
+          }
+
+          .status-booked { background: #2196F3; color: white; }
+          .status-picked { background: #FF9800; color: white; }
+          .status-in-transit { background: #9C27B0; color: white; }
+          .status-out-for-delivery { background: #00BCD4; color: white; }
+          .status-delivered { background: #4CAF50; color: white; }
+          .status-cancelled { background: #F44336; color: white; }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .track-parcel-container {
+    padding: 1rem;
+
+    .page-header {
+      .page-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .content-card {
+      padding: 1rem;
+
+      .track-form {
+        flex-direction: column;
+
+        .track-input {
+          min-width: auto;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+
+      .tracking-result {
+        .tracking-timeline {
+          padding-left: 1.5rem;
+
+          .timeline-item {
+            .timeline-marker {
+              left: -2rem;
+              width: 40px;
+              height: 40px;
+
+              mat-icon {
+                font-size: 1.25rem;
+              }
+            }
+          }
+        }
+
+        .tracking-info {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+      }
+    }
+  }
+}

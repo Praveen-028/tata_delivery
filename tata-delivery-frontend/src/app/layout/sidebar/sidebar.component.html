@@ -1,0 +1,29 @@
+<aside class="app-sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <div class="sidebar-logo" *ngIf="!isCollapsed">
+      <img src="assets/logo.png" alt="TATA Delivery" class="sidebar-logo-image" />
+      <h3 class="sidebar-title">TATA Delivery</h3>
+    </div>
+    <button class="sidebar-toggle-btn" (click)="toggleSidebar()">
+      <mat-icon>{{ isCollapsed ? 'menu_open' : 'menu' }}</mat-icon>
+    </button>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li class="nav-item" *ngFor="let item of currentMenuItems">
+        <button 
+          class="nav-button" 
+          [class.active]="isActive(item.route)"
+          (click)="navigateTo(item.route)"
+          [matTooltip]="item.title"
+          [matTooltipPosition]="isCollapsed ? 'right' : 'above'"
+          [matTooltipDisabled]="!isCollapsed">
+          <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+          <span class="nav-text" *ngIf="!isCollapsed">{{ item.title }}</span>
+          <span class="nav-badge" *ngIf="item.badge && !isCollapsed">{{ item.badge }}</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</aside>

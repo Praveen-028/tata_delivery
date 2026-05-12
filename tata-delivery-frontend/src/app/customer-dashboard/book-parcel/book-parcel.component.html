@@ -1,0 +1,127 @@
+<div class="book-parcel-container">
+  <div class="page-header">
+    <h2 class="page-title">Book Parcel</h2>
+    <p class="page-subtitle">Create a new parcel booking for delivery</p>
+  </div>
+
+  <div class="content-card glass-card">
+    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+      <!-- Sender Information -->
+      <div class="form-section">
+        <h3>Sender Information</h3>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Sender Name</mat-label>
+            <input matInput formControlName="senderName" placeholder="Enter sender name">
+            <mat-error *ngIf="bookingForm.get('senderName')?.hasError('required')">
+              Sender name is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Sender Phone</mat-label>
+            <input matInput formControlName="senderPhone" placeholder="Enter phone number">
+            <mat-error *ngIf="bookingForm.get('senderPhone')?.hasError('required')">
+              Phone number is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Pickup Address</mat-label>
+            <textarea matInput formControlName="pickupAddress" placeholder="Enter pickup address" rows="3"></textarea>
+            <mat-error *ngIf="bookingForm.get('pickupAddress')?.hasError('required')">
+              Pickup address is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Receiver Information -->
+      <div class="form-section">
+        <h3>Receiver Information</h3>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Receiver Name</mat-label>
+            <input matInput formControlName="receiverName" placeholder="Enter receiver name">
+            <mat-error *ngIf="bookingForm.get('receiverName')?.hasError('required')">
+              Receiver name is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Receiver Phone</mat-label>
+            <input matInput formControlName="receiverPhone" placeholder="Enter phone number">
+            <mat-error *ngIf="bookingForm.get('receiverPhone')?.hasError('required')">
+              Phone number is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Delivery Address</mat-label>
+            <textarea matInput formControlName="deliveryAddress" placeholder="Enter delivery address" rows="3"></textarea>
+            <mat-error *ngIf="bookingForm.get('deliveryAddress')?.hasError('required')">
+              Delivery address is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Parcel Details -->
+      <div class="form-section">
+        <h3>Parcel Details</h3>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Weight (kg)</mat-label>
+            <input matInput type="number" formControlName="weight" placeholder="Enter weight" (input)="calculateCost()">
+            <mat-error *ngIf="bookingForm.get('weight')?.hasError('required')">
+              Weight is required
+            </mat-error>
+            <mat-error *ngIf="bookingForm.get('weight')?.hasError('min')">
+              Weight must be greater than 0
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Delivery Type</mat-label>
+            <mat-select formControlName="deliveryType" (selectionChange)="calculateCost()">
+              <mat-option value="STANDARD">Standard Delivery</mat-option>
+              <mat-option value="EXPRESS">Express Delivery</mat-option>
+              <mat-option value="SAME_DAY">Same Day Delivery</mat-option>
+            </mat-select>
+            <mat-error *ngIf="bookingForm.get('deliveryType')?.hasError('required')">
+              Delivery type is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Parcel Description</mat-label>
+            <textarea matInput formControlName="description" placeholder="Describe the parcel contents" rows="3"></textarea>
+            <mat-error *ngIf="bookingForm.get('description')?.hasError('required')">
+              Description is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Cost Display -->
+      <div class="cost-section">
+        <div class="cost-display glass-card">
+          <h3>Delivery Cost</h3>
+          <div class="cost-amount">
+            <span class="currency">₹</span>
+            <span class="amount">{{ calculatedCost || 0 }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button mat-button type="button" (click)="resetForm()">Reset</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="!bookingForm.valid || isLoading">
+          <mat-icon>local_shipping</mat-icon>
+          Book Parcel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

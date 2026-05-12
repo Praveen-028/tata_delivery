@@ -1,0 +1,123 @@
+<div class="support-container">
+  <div class="page-header">
+    <h2 class="page-title">Support</h2>
+    <p class="page-subtitle">Get help with your parcel delivery issues</p>
+  </div>
+
+  <div class="content-card glass-card">
+    <form [formGroup]="supportForm" (ngSubmit)="submitTicket()">
+      <div class="form-section">
+        <h3>Create Support Ticket</h3>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Subject</mat-label>
+            <input matInput formControlName="subject" placeholder="Enter ticket subject">
+            <mat-error *ngIf="supportForm.get('subject')?.hasError('required')">
+              Subject is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Priority</mat-label>
+            <mat-select formControlName="priority">
+              <mat-option value="LOW">Low</mat-option>
+              <mat-option value="MEDIUM">Medium</mat-option>
+              <mat-option value="HIGH">High</mat-option>
+              <mat-option value="URGENT">Urgent</mat-option>
+            </mat-select>
+            <mat-error *ngIf="supportForm.get('priority')?.hasError('required')">
+              Priority is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" placeholder="Describe your issue in detail" rows="6"></textarea>
+            <mat-error *ngIf="supportForm.get('description')?.hasError('required')">
+              Description is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="resetForm()">Reset</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="!supportForm.valid || isLoading">
+          <mat-icon>send</mat-icon>
+          Submit Ticket
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="content-card glass-card">
+    <div class="card-header">
+      <h3>Your Support Tickets</h3>
+      <button mat-raised-button class="btn-primary" (click)="loadTickets()">
+        <mat-icon>refresh</mat-icon>
+        Refresh
+      </button>
+    </div>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" class="tickets-table">
+        <!-- Ticket ID Column -->
+        <ng-container matColumnDef="ticketId">
+          <th mat-header-cell *matHeaderCellDef>Ticket ID</th>
+          <td mat-cell *matCellDef="let ticket">{{ ticket.ticketId }}</td>
+        </ng-container>
+
+        <!-- Subject Column -->
+        <ng-container matColumnDef="subject">
+          <th mat-header-cell *matHeaderCellDef>Subject</th>
+          <td mat-cell *matCellDef="let ticket">{{ ticket.subject }}</td>
+        </ng-container>
+
+        <!-- Priority Column -->
+        <ng-container matColumnDef="priority">
+          <th mat-header-cell *matHeaderCellDef>Priority</th>
+          <td mat-cell *matCellDef="let ticket">
+            <span class="priority-badge" [ngClass]="'priority-' + ticket.priority.toLowerCase()">
+              {{ ticket.priority }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let ticket">
+            <span class="status-badge" [ngClass]="'status-' + ticket.status.toLowerCase().replace('_', '-')">
+              {{ ticket.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Created Date Column -->
+        <ng-container matColumnDef="createdDate">
+          <th mat-header-cell *matHeaderCellDef>Created Date</th>
+          <td mat-cell *matCellDef="let ticket">{{ ticket.createdDate | date:'medium' }}</td>
+        </ng-container>
+
+        <!-- Last Updated Column -->
+        <ng-container matColumnDef="lastUpdated">
+          <th mat-header-cell *matHeaderCellDef>Last Updated</th>
+          <td mat-cell *matCellDef="let ticket">{{ ticket.lastUpdated | date:'medium' }}</td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let ticket">
+            <button mat-icon-button (click)="viewTicketDetails(ticket)" matTooltip="View Details">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </div>
+</div>

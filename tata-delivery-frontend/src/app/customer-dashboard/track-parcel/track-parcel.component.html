@@ -1,0 +1,111 @@
+<div class="track-parcel-container">
+  <div class="page-header">
+    <h2 class="page-title">Track Parcel</h2>
+    <p class="page-subtitle">Track your parcel delivery status in real-time</p>
+  </div>
+
+  <div class="content-card glass-card">
+    <form [formGroup]="trackForm" (ngSubmit)="trackParcel()">
+      <div class="track-form">
+        <mat-form-field appearance="outline" class="track-input">
+          <mat-label>Tracking ID</mat-label>
+          <input matInput formControlName="trackingId" placeholder="Enter your tracking ID">
+          <mat-error *ngIf="trackForm.get('trackingId')?.hasError('required')">
+            Tracking ID is required
+          </mat-error>
+        </mat-form-field>
+        
+        <button mat-raised-button color="primary" type="submit" [disabled]="!trackForm.valid || isLoading">
+          <mat-icon>search</mat-icon>
+          Track
+        </button>
+      </div>
+    </form>
+
+    <div class="tracking-result" *ngIf="trackingResult">
+      <div class="tracking-header">
+        <h3>Tracking Details</h3>
+        <div class="tracking-id">
+          <span class="label">Tracking ID:</span>
+          <span class="value">{{ trackingResult.trackingId }}</span>
+        </div>
+      </div>
+
+      <div class="tracking-timeline">
+        <div class="timeline-item" [class.completed]="isStatusCompleted('BOOKED')" [class.active]="trackingResult.status === 'BOOKED'">
+          <div class="timeline-marker">
+            <mat-icon>inventory</mat-icon>
+          </div>
+          <div class="timeline-content">
+            <h4>Booked</h4>
+            <p>Parcel booking confirmed</p>
+            <span class="timestamp">{{ trackingResult.bookingDate | date:'medium' }}</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" [class.completed]="isStatusCompleted('PICKED')" [class.active]="trackingResult.status === 'PICKED'">
+          <div class="timeline-marker">
+            <mat-icon>local_shipping</mat-icon>
+          </div>
+          <div class="timeline-content">
+            <h4>Picked Up</h4>
+            <p>Parcel picked up from sender</p>
+            <span class="timestamp">{{ trackingResult.pickupDate | date:'medium' }}</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" [class.completed]="isStatusCompleted('IN_TRANSIT')" [class.active]="trackingResult.status === 'IN_TRANSIT'">
+          <div class="timeline-marker">
+            <mat-icon>directions_car</mat-icon>
+          </div>
+          <div class="timeline-content">
+            <h4>In Transit</h4>
+            <p>Parcel is on the way</p>
+            <span class="timestamp">{{ trackingResult.transitDate | date:'medium' }}</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" [class.completed]="isStatusCompleted('OUT_FOR_DELIVERY')" [class.active]="trackingResult.status === 'OUT_FOR_DELIVERY'">
+          <div class="timeline-marker">
+            <mat-icon>delivery_dining</mat-icon>
+          </div>
+          <div class="timeline-content">
+            <h4>Out for Delivery</h4>
+            <p>Parcel is out for delivery</p>
+            <span class="timestamp">{{ trackingResult.outForDeliveryDate | date:'medium' }}</span>
+          </div>
+        </div>
+
+        <div class="timeline-item" [class.completed]="isStatusCompleted('DELIVERED')" [class.active]="trackingResult.status === 'DELIVERED'">
+          <div class="timeline-marker">
+            <mat-icon>check_circle</mat-icon>
+          </div>
+          <div class="timeline-content">
+            <h4>Delivered</h4>
+            <p>Parcel successfully delivered</p>
+            <span class="timestamp">{{ trackingResult.deliveryDate | date:'medium' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracking-info">
+        <div class="info-card glass-card">
+          <h4>Current Status</h4>
+          <div class="status-badge" [ngClass]="'status-' + trackingResult.status.toLowerCase().replace('_', '-')">
+            {{ trackingResult.status }}
+          </div>
+        </div>
+
+        <div class="info-card glass-card">
+          <h4>Delivery Address</h4>
+          <p>{{ trackingResult.deliveryAddress }}</p>
+        </div>
+
+        <div class="info-card glass-card">
+          <h4>Estimated Delivery</h4>
+          <p>{{ trackingResult.estimatedDelivery | date:'medium' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
